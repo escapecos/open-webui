@@ -1,0 +1,30 @@
+---
+description: Git branching strategy and workflow for the customized Open WebUI fork
+alwaysApply: true
+---
+
+# Git Branching Strategy
+
+## Remotes
+
+| Remote | URL | Purpose |
+|--------|-----|---------|
+| `origin` | Your fork on GitHub | Push your work here |
+| `upstream` | `open-webui/open-webui` | Clean source, fetch only |
+
+## Branches
+
+| Branch | Purpose | Who writes to it |
+|--------|---------|-----------------|
+| `main` | Clean mirror of upstream. Never commit here. | Only updated via `git fetch upstream` + fast-forward |
+| `custom/main` | Production branch with all customizations | Merges from feature branches via PR |
+| `custom/feature/*` | Individual features or customizations | You, during development |
+| `custom/release/*` | Stabilization before deploy (optional) | You, when preparing a release |
+
+## Workflow Rules
+
+- **Always branch from `custom/main`** when starting new work: `git checkout -b custom/feature/my-thing custom/main`
+- **Never commit directly to `custom/main`** — always use feature branches and PRs
+- **Never commit to `main`** — it stays as a clean upstream mirror
+- **Tag after each upstream merge**: `git tag baseline/vX.Y.Z`
+- Merges flow one direction: `upstream/main` → `main` → `custom/main`

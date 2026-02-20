@@ -1,0 +1,37 @@
+---
+description: Python backend extension patterns for Open WebUI fork
+globs: "backend/**/*.py"
+alwaysApply: false
+---
+
+# Python Backend Customization Patterns
+
+## Adding New Endpoints
+
+Create routers in `backend/apps/custom/routers/`:
+
+```python
+from fastapi import APIRouter, Depends
+router = APIRouter(prefix="/api/custom/my-feature", tags=["custom"])
+
+@router.get("/")
+async def get_my_feature():
+    ...
+```
+
+Register in the main app with a single import line (Tier 2 edit).
+
+## Adding New Models
+
+Create in `backend/apps/custom/models/`. Use foreign keys to reference upstream tables — never modify upstream model definitions unless absolutely necessary.
+
+## Modifying Upstream Endpoints
+
+Prefer middleware or dependency injection over direct edits. If you must edit an upstream file:
+- Add `# CUSTOM: [reason]` comment
+- Keep changes minimal and contiguous
+- Log in `CUSTOMIZATIONS.md`
+
+## Custom Utilities
+
+Place in `backend/apps/custom/utils/`. Import from there rather than adding functions to upstream utility files.

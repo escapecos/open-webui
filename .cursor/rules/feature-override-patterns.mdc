@@ -1,0 +1,29 @@
+---
+description: Patterns for overriding and extending existing Open WebUI features
+alwaysApply: true
+---
+
+# Feature Override & Extension Patterns
+
+When customizing existing functionality, follow this strategy order. Stop at the first one that works.
+
+## Strategy Ladder (least invasive first)
+
+1. **Admin Settings / Env Vars** — zero code changes
+2. **CSS / Tailwind Extension** — Tier 1 (custom styles only)
+3. **Wrapper Component** — Tier 1 new file + one Tier 2 import swap
+4. **Parallel Component (copy + modify)** — Tier 1 new file + one Tier 2 import swap, but HIGH conflict risk on merges since the copy diverges from upstream
+5. **Slot Injection** — small Tier 2 edit to upstream component
+6. **Direct Edit** — Tier 3, last resort
+
+## Parallel Component Warning
+
+When copying an upstream component to `src/lib/components/custom/overrides/`:
+- Record the upstream commit hash the copy was based on in `CUSTOMIZATIONS.md`
+- This file will NOT receive upstream updates automatically
+- During every upstream merge, manually diff the original against the new upstream version and port relevant changes
+- Mark as HIGH conflict risk in tracking
+
+## Always Map Before Modifying
+
+Before customizing any feature, trace the full chain: route → page → components → stores → API endpoints → backend logic. Understand the full picture before choosing where to intervene.

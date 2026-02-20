@@ -1,0 +1,38 @@
+---
+description: Svelte component customization patterns for Open WebUI fork
+globs: "**/*.svelte"
+alwaysApply: false
+---
+
+# Svelte Component Customization Patterns
+
+## Pattern Priority (use in this order)
+
+### 1. New Component (Tier 1 — preferred)
+Create in `src/lib/components/custom/`. No upstream files touched.
+
+### 2. Wrapper Component (Tier 1/2 — recommended for modifying behavior)
+Wrap upstream component, swap the import at the usage site:
+
+```svelte
+<!-- src/lib/components/custom/wrappers/EnhancedChat.svelte -->
+<script>
+  import OriginalChat from '$lib/components/chat/Chat.svelte';
+</script>
+<div class="custom-wrapper">
+  <OriginalChat {...$$restProps} />
+</div>
+```
+
+The only upstream edit needed is changing the import in the parent — a one-line Tier 2 change.
+
+### 3. Direct Edit (Tier 3 — last resort)
+When unavoidable:
+- Add `<!-- CUSTOM: [reason] -->` comment above your changes
+- Keep additions contiguous (don't scatter changes throughout the file)
+- Log in `CUSTOMIZATIONS.md` with file path, description, and conflict risk
+
+## Styling
+- Extend Tailwind config rather than adding inline overrides
+- Use `custom-` prefix for custom CSS classes to avoid collisions
+- Put shared custom styles in `src/lib/components/custom/styles/`

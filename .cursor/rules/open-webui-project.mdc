@@ -1,0 +1,36 @@
+---
+description: Core project conventions for customized Open WebUI fork
+alwaysApply: true
+---
+
+# Open WebUI Customization — Project Conventions
+
+This is a **customized fork** of Open WebUI. All work must preserve the ability to merge upstream updates.
+
+## Change Tier System
+
+Classify every change before making it:
+
+- **Tier 1 (Safe):** New files only — custom components, new routes, new backend modules, new assets. Place in `custom/` directories. Zero conflict risk.
+- **Tier 2 (Manageable):** Minimal edits to upstream files — swapping imports, registering routes, adding slots. Document in `CUSTOMIZATIONS.md`.
+- **Tier 3 (Risky):** Direct modifications to upstream logic or templates. Requires justification. Always document in `CUSTOMIZATIONS.md` with conflict risk assessment.
+
+**Always prefer Tier 1 > Tier 2 > Tier 3.**
+
+## Custom Code Directories
+
+All new code goes in `custom/` subdirectories:
+
+- `src/lib/components/custom/` — Svelte components (branding, features, wrappers)
+- `src/routes/(app)/custom/` — New pages/routes
+- `backend/apps/custom/` — Python backend modules (routers, models, utils)
+- `static/custom/` — Branding assets (logos, fonts, icons)
+
+Upstream will never create `custom/` directories, so these never conflict.
+
+## Before Editing Any File
+
+1. Is this file part of upstream? Check if it exists in the original Open WebUI repo.
+2. If upstream: Can you achieve the goal with a Tier 1 approach instead (wrapper, new file, config)?
+3. If you must edit upstream: Minimize the diff. Add a `<!-- CUSTOM -->` or `# CUSTOM` comment near your changes.
+4. Update `CUSTOMIZATIONS.md` for any Tier 2 or Tier 3 change.

@@ -1,0 +1,29 @@
+---
+description: How to maintain the CUSTOMIZATIONS.md tracking document
+globs: "**/CUSTOMIZATIONS.md"
+alwaysApply: false
+---
+
+# Maintaining CUSTOMIZATIONS.md
+
+This file is the single source of truth for all non-Tier-1 changes. It is critical for upstream merges.
+
+## Required Sections
+
+- **Baseline**: Current upstream version/commit and last merge date
+- **Tier 1 — New Files**: Table of custom directories and their purpose
+- **Tier 2 — Minimal Upstream Edits**: Table with file, change description, and reason
+- **Tier 3 — Direct Modifications**: Table with file, change description, reason, and conflict risk
+
+## Update Rules
+
+- Add an entry the moment you make a Tier 2 or Tier 3 change — not later
+- When removing a customization, mark it as REMOVED with the date rather than deleting the row
+- Before each upstream merge, review the entire document to prepare for conflicts
+- After each successful merge, update the Baseline section with the new version
+
+## Conflict Risk Ratings
+
+- **LOW**: Added a single import line or registered a new route
+- **MEDIUM**: Modified a few lines in an upstream component or config
+- **HIGH**: Significant changes to upstream component logic or structure

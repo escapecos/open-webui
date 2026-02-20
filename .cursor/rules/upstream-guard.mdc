@@ -1,0 +1,33 @@
+---
+description: Guards against untracked modifications to upstream Open WebUI files
+alwaysApply: true
+---
+
+# Upstream File Modification Guard
+
+## Before editing any file outside of `custom/` directories
+
+Ask yourself and confirm with the developer:
+
+1. **Is this an upstream file?** Files not in `custom/` directories are likely upstream.
+2. **Can this be achieved without editing this file?** Consider:
+   - Wrapper component instead of direct edit
+   - New file with re-export instead of modifying existing
+   - Configuration/environment variable instead of code change
+   - Tailwind config extension instead of inline style changes
+3. **What is the minimum edit needed?** Remove any changes that aren't strictly necessary.
+
+## When an upstream edit is unavoidable
+
+- Mark the change with `<!-- CUSTOM -->` (Svelte/HTML) or `# CUSTOM` (Python) comments
+- Immediately update `CUSTOMIZATIONS.md` with: file path, what changed, why, and conflict risk (LOW/MEDIUM/HIGH)
+- Prefer adding lines over modifying existing lines (additions are easier to merge than modifications)
+
+## Files that commonly need Tier 2 edits (expected)
+
+- Main app entry/layout files (route registration, import swaps)
+- Tailwind config (theme extensions)
+- Main FastAPI app file (router registration)
+- Package dependency files (new packages)
+
+These are acceptable Tier 2 changes. Document them but don't over-agonize.
