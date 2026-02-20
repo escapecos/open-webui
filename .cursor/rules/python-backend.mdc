@@ -30,7 +30,7 @@ Create in `backend/apps/custom/models/`. Use foreign keys to reference upstream 
 Prefer middleware or dependency injection over direct edits. If you must edit an upstream file:
 - Add `# CUSTOM: [reason]` comment
 - Keep changes minimal and contiguous
-- Log in `CUSTOMIZATIONS.md`
+- Log in `docs/imperiagent/CUSTOMIZATIONS.md`
 
 ## Custom Utilities
 

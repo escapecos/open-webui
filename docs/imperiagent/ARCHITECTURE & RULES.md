@@ -135,14 +135,14 @@ Every change to this project is classified into one of three tiers **before** an
 
 - **What:** Creating new files in `custom/` directories
 - **Conflict risk:** None. Upstream will never touch these directories.
-- **Tracking:** Listed in Tier 1 section of `CUSTOMIZATIONS.md` (directory level)
+- **Tracking:** Listed in Tier 1 section of `docs/imperiagent/CUSTOMIZATIONS.md` (directory level)
 - **Examples:** New Svelte components, new routes/pages, new backend endpoints, new static assets, new TypeScript types
 
 ### Tier 2 — Manageable (Minimal Upstream Edits)
 
 - **What:** Small, contained edits to upstream files — typically import swaps, route registrations, or config extensions
 - **Conflict risk:** Low to medium. Easy to re-apply after merges.
-- **Tracking:** Each edit logged in Tier 2 section of `CUSTOMIZATIONS.md` with file, change, reason, and date
+- **Tracking:** Each edit logged in Tier 2 section of `docs/imperiagent/CUSTOMIZATIONS.md` with file, change, reason, and date
 - **Marker:** Add `<!-- CUSTOM -->` / `# CUSTOM` / `// CUSTOM` comment near the change
 - **Examples:** Swapping a component import to point at your wrapper, registering a new FastAPI router, extending Tailwind config
 
@@ -150,7 +150,7 @@ Every change to this project is classified into one of three tiers **before** an
 
 - **What:** Significant edits to upstream component logic, templates, or backend behavior
 - **Conflict risk:** Medium to high. These are the primary pain points during merges.
-- **Tracking:** Each edit logged in Tier 3 section of `CUSTOMIZATIONS.md` with file, change, reason, conflict risk rating, and date
+- **Tracking:** Each edit logged in Tier 3 section of `docs/imperiagent/CUSTOMIZATIONS.md` with file, change, reason, conflict risk rating, and date
 - **Marker:** Add `<!-- CUSTOM: [reason] -->` / `# CUSTOM: [reason]` / `// CUSTOM: [reason]` comment
 - **Examples:** Modifying component rendering logic, changing API endpoint behavior, altering data models
 
@@ -250,7 +250,7 @@ src/lib/components/custom/overrides/CustomSidebar.svelte  ← modified copy
 
 **Warning:** This copy will NOT receive upstream updates automatically. During every upstream merge, you must manually diff the original against the new version and port relevant changes. Document:
 - The upstream commit hash the copy was based on
-- Mark as **HIGH** conflict risk in `CUSTOMIZATIONS.md`
+- Mark as **HIGH** conflict risk in `docs/imperiagent/CUSTOMIZATIONS.md`
 
 ### Pattern D: Slot Injection (Tier 2)
 
@@ -261,7 +261,7 @@ If an upstream component has `<slot>` elements, pass custom content through with
 When all other patterns fail:
 - Add `<!-- CUSTOM: [reason] -->` above your changes
 - Keep additions contiguous (don't scatter edits throughout the file)
-- Log in `CUSTOMIZATIONS.md` with conflict risk
+- Log in `docs/imperiagent/CUSTOMIZATIONS.md` with conflict risk
 
 ### Styling Rules
 
@@ -299,7 +299,7 @@ Create in `backend/apps/custom/models/`. Use foreign keys to reference upstream 
 In order of preference:
 1. **Middleware/Hooks** — custom middleware in `backend/apps/custom/` that intercepts requests/responses
 2. **New endpoint that wraps upstream** — create a custom endpoint that calls the upstream logic with modifications
-3. **Direct edit** — Tier 3, mark with `# CUSTOM: [reason]`, log in `CUSTOMIZATIONS.md`
+3. **Direct edit** — Tier 3, mark with `# CUSTOM: [reason]`, log in `docs/imperiagent/CUSTOMIZATIONS.md`
 
 ### Custom Utilities
 
@@ -350,7 +350,7 @@ When customizing existing functionality, work through this decision tree **in or
    - JavaScript/TypeScript: `// CUSTOM: [brief reason]`
 3. **Prefer adding lines over modifying lines.** Additions are easier to merge than modifications.
 4. **Keep changes contiguous.** Don't scatter edits throughout the file.
-5. **Update `CUSTOMIZATIONS.md` immediately** — not later, not "when you get around to it."
+5. **Update `docs/imperiagent/CUSTOMIZATIONS.md` immediately** — not later, not "when you get around to it."
 
 ### Files That Commonly Need Tier 2 Edits
 
@@ -369,7 +369,7 @@ Perform this workflow when a new upstream release is available, or on a regular 
 
 ### Step 1: Prepare
 
-1. Read `CUSTOMIZATIONS.md` — review all Tier 2 and Tier 3 entries. These are your expected conflict points.
+1. Read `docs/imperiagent/CUSTOMIZATIONS.md` — review all Tier 2 and Tier 3 entries. These are your expected conflict points.
 2. Check upstream release notes — understand what changed.
 3. Ensure your working tree is clean — commit or stash all current work.
 4. Run the application and verify it works before starting.
@@ -398,7 +398,7 @@ Work through conflicts in this order:
 
 1. **Tier 1 files (`custom/` directories):** Should have zero conflicts. If they do, investigate.
 2. **Tier 2 files (import swaps, registrations):** Quick to resolve. Re-apply your import swap or registration line.
-3. **Tier 3 files (direct edits):** Use `CUSTOMIZATIONS.md` as your guide:
+3. **Tier 3 files (direct edits):** Use `docs/imperiagent/CUSTOMIZATIONS.md` as your guide:
    - Accept the upstream version first
    - Re-apply your custom changes on top
    - Update `CUSTOM` markers if surrounding code changed
@@ -407,24 +407,24 @@ Work through conflicts in this order:
 
 1. Build the frontend: `npm run build`
 2. Run the backend
-3. Test all custom features from `CUSTOMIZATIONS.md`
+3. Test all custom features from `docs/imperiagent/CUSTOMIZATIONS.md`
 4. Test core Open WebUI functionality (chat, settings, model management)
 
 ### Step 6: Finalize
 
-1. Update `CUSTOMIZATIONS.md` baseline section with new upstream version and date
+1. Update `docs/imperiagent/CUSTOMIZATIONS.md` baseline section with new upstream version and date
 2. Commit and merge into `custom/main` via PR
 3. Tag: `git tag baseline/vX.Y.Z`
 
 ### Step 7: Post-Merge Review
 
-Check if any Tier 3 changes are now unnecessary because upstream added similar functionality. If so, remove your custom code and update `CUSTOMIZATIONS.md`.
+Check if any Tier 3 changes are now unnecessary because upstream added similar functionality. If so, remove your custom code and update `docs/imperiagent/CUSTOMIZATIONS.md`.
 
 ---
 
 ## 11. CUSTOMIZATIONS.md — The Tracking Document
 
-`CUSTOMIZATIONS.md` lives at the repository root. It is the **single source of truth** for all changes made to upstream files.
+`docs/imperiagent/CUSTOMIZATIONS.md` is the **single source of truth** for all changes made to upstream files.
 
 ### Purpose
 
@@ -478,7 +478,7 @@ Rules are `.mdc` files in `.cursor/rules/`. They activate automatically based on
 |------|------|---------------|
 | **Svelte Patterns** | `svelte-customization.mdc` | Any `.svelte` file is open — guides wrapper/slot/override patterns |
 | **Python Backend** | `python-backend.mdc` | Any `backend/**/*.py` file is open — guides router, model, and utility patterns |
-| **Tracking Format** | `customization-tracking.mdc` | `CUSTOMIZATIONS.md` is open — ensures correct format and update discipline |
+| **Tracking Format** | `customization-tracking.mdc` | `docs/imperiagent/CUSTOMIZATIONS.md` is open — ensures correct format and update discipline |
 
 ---
 
@@ -509,13 +509,13 @@ Skills are `SKILL.md` files in `.cursor/skills/`. They act as interactive step-b
 
 ### Skill: Modify Upstream
 
-**Steps:** Verify feature branch → Justify the edit → Classify (Tier 2 or 3) → Make minimal change with markers → Update `CUSTOMIZATIONS.md` → Verify
+**Steps:** Verify feature branch → Justify the edit → Classify (Tier 2 or 3) → Make minimal change with markers → Update `docs/imperiagent/CUSTOMIZATIONS.md` → Verify
 
 **Key principle:** This skill is usually invoked as a sub-step within the other skills. It focuses purely on the mechanics of safely editing an upstream file.
 
 ### Skill: Sync Upstream
 
-**Steps:** Review `CUSTOMIZATIONS.md` → Fast-forward `main` from upstream → Create merge branch → Resolve conflicts by tier → Test → Update baseline and tag → Post-merge review
+**Steps:** Review `docs/imperiagent/CUSTOMIZATIONS.md` → Fast-forward `main` from upstream → Create merge branch → Resolve conflicts by tier → Test → Update baseline and tag → Post-merge review
 
 **Key principle:** Never merge directly into `custom/main`. Use a dedicated merge branch. Resolve Tier 1 first (should be zero conflicts), then Tier 2, then Tier 3.
 
@@ -540,7 +540,7 @@ Step 3:  Plan files:
            backend/apps/custom/routers/analytics.py
 Step 4:  Integration: needs sidebar link → identify sidebar file → plan Tier 2 import
 Step 5:  Build all components
-Step 6:  Update CUSTOMIZATIONS.md (sidebar import = Tier 2, LOW risk)
+Step 6:  Update docs/imperiagent/CUSTOMIZATIONS.md (sidebar import = Tier 2, LOW risk)
 Step 7:  Verify: deleting custom/ + reverting sidebar import = original app works
 Step 8:  git push → PR into custom/main
 ```
@@ -562,7 +562,7 @@ Step 4:  Strategy Ladder:
            Level 3 (wrapper)? Yes — wrap MessageInput with custom logic.
 Step 5:  Plan: 1 new wrapper file (Tier 1), 1 import swap in Chat.svelte (Tier 2)
 Step 6:  Build wrapper, swap import
-Step 7:  Update CUSTOMIZATIONS.md
+Step 7:  Update docs/imperiagent/CUSTOMIZATIONS.md
 Step 8:  Verify reversibility
 Step 9:  git push → PR into custom/main
 ```
@@ -579,8 +579,8 @@ Step 0:  Confirm on custom/feature/* branch
 Step 1:  Justify: Can't use Tier 1 — foreign keys don't work for modifying an existing table
 Step 2:  Classify: Tier 3 (modifying upstream model)
 Step 3:  Add field with # CUSTOM: custom user preferences marker
-Step 4:  Update CUSTOMIZATIONS.md: file, change, reason, MEDIUM risk
-Step 5:  Verify: builds, marker present, CUSTOMIZATIONS.md updated
+Step 4:  Update docs/imperiagent/CUSTOMIZATIONS.md: file, change, reason, MEDIUM risk
+Step 5:  Verify: builds, marker present, docs/imperiagent/CUSTOMIZATIONS.md updated
 ```
 
 ### Workflow D: Syncing Upstream Updates
@@ -591,7 +591,7 @@ Step 5:  Verify: builds, marker present, CUSTOMIZATIONS.md updated
 You:     "Sync upstream to v0.7 — use the sync-upstream skill"
 AI:      Follows the skill step by step:
 
-Step 1:  Review CUSTOMIZATIONS.md — 3 Tier 2 edits, 1 Tier 3 edit expected
+Step 1:  Review docs/imperiagent/CUSTOMIZATIONS.md — 3 Tier 2 edits, 1 Tier 3 edit expected
 Step 2:  git fetch upstream → git checkout main → git merge upstream/main (fast-forward)
 Step 3:  git checkout custom/main → git checkout -b custom/merge-upstream-v0.7 → git merge main
 Step 4:  Resolve conflicts:
@@ -599,7 +599,7 @@ Step 4:  Resolve conflicts:
            Tier 2 (import swaps): re-apply 3 import lines ✓
            Tier 3 (user model): accept upstream, re-add custom field ✓
 Step 5:  npm run build, test custom features, test core features
-Step 6:  Update CUSTOMIZATIONS.md baseline, merge PR, git tag baseline/v0.7
+Step 6:  Update docs/imperiagent/CUSTOMIZATIONS.md baseline, merge PR, git tag baseline/v0.7
 Step 7:  Review: did v0.7 add anything that makes our Tier 3 change unnecessary?
 ```
 
@@ -676,8 +676,8 @@ JS/TS:         // CUSTOM: [reason]
 
 | File | Purpose |
 |------|---------|
-| `CUSTOMIZATIONS.md` | Tracks all upstream edits — single source of truth |
-| `ARCHITECTURE & RULES.md` | This document — the master reference |
+| `docs/imperiagent/CUSTOMIZATIONS.md` | Tracks all upstream edits — single source of truth |
+| `docs/imperiagent/ARCHITECTURE & RULES.md` | This document — the master reference |
 | `.cursor/rules/*.mdc` | Automated guardrails active during development |
 | `.cursor/skills/*/SKILL.md` | Step-by-step workflow guides |
 

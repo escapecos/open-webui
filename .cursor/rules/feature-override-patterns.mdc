@@ -19,7 +19,7 @@ When customizing existing functionality, follow this strategy order. Stop at the
 ## Parallel Component Warning
 
 When copying an upstream component to `src/lib/components/custom/overrides/`:
-- Record the upstream commit hash the copy was based on in `CUSTOMIZATIONS.md`
+- Record the upstream commit hash the copy was based on in `docs/imperiagent/CUSTOMIZATIONS.md`
 - This file will NOT receive upstream updates automatically
 - During every upstream merge, manually diff the original against the new upstream version and port relevant changes
 - Mark as HIGH conflict risk in tracking

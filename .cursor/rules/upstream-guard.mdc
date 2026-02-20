@@ -20,7 +20,7 @@ Ask yourself and confirm with the developer:
 ## When an upstream edit is unavoidable
 
 - Mark the change with `<!-- CUSTOM -->` (Svelte/HTML) or `# CUSTOM` (Python) comments
-- Immediately update `CUSTOMIZATIONS.md` with: file path, what changed, why, and conflict risk (LOW/MEDIUM/HIGH)
+- Immediately update `docs/imperiagent/CUSTOMIZATIONS.md` with: file path, what changed, why, and conflict risk (LOW/MEDIUM/HIGH)
 - Prefer adding lines over modifying existing lines (additions are easier to merge than modifications)
 
 ## Files that commonly need Tier 2 edits (expected)

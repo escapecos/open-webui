@@ -1,10 +1,10 @@
 ---
 description: How to maintain the CUSTOMIZATIONS.md tracking document
-globs: "**/CUSTOMIZATIONS.md"
+globs: "docs/imperiagent/CUSTOMIZATIONS.md"
 alwaysApply: false
 ---
 
-# Maintaining CUSTOMIZATIONS.md
+# Maintaining docs/imperiagent/CUSTOMIZATIONS.md
 
 This file is the single source of truth for all non-Tier-1 changes. It is critical for upstream merges.
 

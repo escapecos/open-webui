@@ -30,7 +30,7 @@ The only upstream edit needed is changing the import in the parent — a one-lin
 When unavoidable:
 - Add `<!-- CUSTOM: [reason] -->` comment above your changes
 - Keep additions contiguous (don't scatter changes throughout the file)
-- Log in `CUSTOMIZATIONS.md` with file path, description, and conflict risk
+- Log in `docs/imperiagent/CUSTOMIZATIONS.md` with file path, description, and conflict risk
 
 ## Styling
 - Extend Tailwind config rather than adding inline overrides

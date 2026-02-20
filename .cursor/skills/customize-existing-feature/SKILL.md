@@ -100,7 +100,7 @@ Confirm this plan before proceeding.
 
 ## Step 7: Update Tracking
 
-1. Update `CUSTOMIZATIONS.md` with all Tier 2 and Tier 3 entries
+1. Update `docs/imperiagent/CUSTOMIZATIONS.md` with all Tier 2 and Tier 3 entries
 2. If you used **Level 4 (Parallel Component)**, add a special note in Tier 3:
    - Mark conflict risk as **HIGH**
    - Note that this file needs manual sync during upstream merges
@@ -110,7 +110,7 @@ Confirm this plan before proceeding.
 
 Answer these questions:
 - If you removed all `custom/` files and reverted the documented Tier 2/3 edits, would the original feature work exactly as before?
-- Is every upstream edit documented in `CUSTOMIZATIONS.md`?
+- Is every upstream edit documented in `docs/imperiagent/CUSTOMIZATIONS.md`?
 - Are all `CUSTOM` markers in place?
 
 If yes, the customization is clean.

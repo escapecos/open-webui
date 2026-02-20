@@ -42,7 +42,7 @@ If a Tier 1 alternative exists, stop here and use that instead.
 4. Prefer adding new lines over modifying existing ones
 5. Keep your additions contiguous — don't scatter changes throughout the file
 
-## Step 4: Update CUSTOMIZATIONS.md
+## Step 4: Update docs/imperiagent/CUSTOMIZATIONS.md
 
 Add an entry immediately with the following columns:
 
@@ -53,5 +53,5 @@ Add an entry immediately with the following columns:
 
 1. Does the application still build and run correctly?
 2. Is the change clearly marked with CUSTOM comments?
-3. Is `CUSTOMIZATIONS.md` updated?
+3. Is `docs/imperiagent/CUSTOMIZATIONS.md` updated?
 4. Could a future developer understand what was changed and why by reading the markers and tracking doc?

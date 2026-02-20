@@ -46,7 +46,7 @@ If the new feature needs to appear in existing UI (sidebar, nav, settings):
 1. Identify the upstream file that renders that area
 2. Determine the minimal Tier 2 edit needed (usually an import + one line to render)
 3. Plan a wrapper component if the integration is complex
-4. Note the Tier 2 edit for `CUSTOMIZATIONS.md`
+4. Note the Tier 2 edit for `docs/imperiagent/CUSTOMIZATIONS.md`
 
 ## Step 5: Create the Component
 
@@ -56,7 +56,7 @@ If the new feature needs to appear in existing UI (sidebar, nav, settings):
 
 ## Step 6: Update Tracking
 
-1. If any upstream files were touched, update `CUSTOMIZATIONS.md`
+1. If any upstream files were touched, update `docs/imperiagent/CUSTOMIZATIONS.md`
 2. Add Tier 2/3 entries with file path, change description, reason, and conflict risk
 
 ## Step 7: Verify Isolation
